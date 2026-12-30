@@ -1,0 +1,37 @@
+{
+  "title": "Journal Selector: a free, quartile-aware journal recommender (source code and validation data)",
+  "upload_type": "software",
+  "description": "Source code of Journal Selector (https://matchmyjournal.com), a free web tool that recommends scientific journals from an abstract and filters them by SCImago Journal Rank quartile, together with the data and analysis code of its validation study: 192 published articles across six subject areas and four quartiles, with the outcome of Journal Selector, Web of Science Manuscript Matcher and, for Medicine, JANE. Study data are in the benchmark folder and are released under CC BY 4.0; the code is released under the MIT licence. Article abstracts are not redistributed.",
+  "creators": [
+    {
+      "name": "Barrera Rodríguez, Ana María",
+      "affiliation": "Universidad Libre Seccional Pereira",
+      "orcid": "0000-0003-3701-2278"
+    },
+    {
+      "name": "Amariles López, Cristhian Camilo",
+      "affiliation": "Universidad Tecnológica de Pereira",
+      "orcid": "0000-0002-9858-2795"
+    },
+    {
+      "name": "Quinteros Escobar, Juan",
+      "affiliation": "Universidad Nacional Jorge Basadre Grohmann",
+      "orcid": "0000-0002-9696-8379"
+    },
+    {
+      "name": "Aristizábal Torres, Daniel",
+      "affiliation": "Universidad Libre Seccional Pereira",
+      "orcid": "0000-0002-6552-2585"
+    }
+  ],
+  "keywords": [
+    "journal selection",
+    "journal recommender systems",
+    "journal quartiles (SJR)",
+    "open bibliometric data",
+    "scholarly communication",
+    "recommender evaluation"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
