@@ -6,7 +6,7 @@ A web app that suggests Scopus-indexed journals two ways: by topical similarity 
 
 ### Find by abstract
 
-1. The user provides an abstract and, separately, **5–8 mandatory keywords** (comma-separated). The primary search runs on keywords auto-extracted from the abstract itself (stopwords stripped in English/Spanish, ALL-CAPS acronyms like ARIMA or LSTM boosted since they strongly disambiguate the topic) — the user's own keywords do *not* drive this search; they're reserved for the by-keyword fallback (step 5).
+1. The user provides an abstract and, separately, **5–8 mandatory keywords** (comma-separated; a *Suggest from abstract* button proposes them from the abstract for users who don't have a list). The primary search runs on keywords auto-extracted from the abstract itself (stopwords stripped in English/Spanish, ALL-CAPS acronyms like ARIMA or LSTM boosted since they strongly disambiguate the topic) — the user's own keywords do *not* drive this search; they're reserved for the by-keyword fallback (step 5).
 2. Queries [Crossref](https://api.crossref.org) (free, no API key, throttled to ~1 req/sec — its public-pool limit) for related work using those keywords, falling back to [OpenAlex](https://api.openalex.org) if Crossref is unreachable. Crossref is tried first because its bibliographic search focuses on a work's own title/abstract/metadata, while OpenAlex's `search` matches against full text (references included when available), which tends to surface papers that merely *cite* something related rather than being about it. The query adaptively broadens until enough Scopus-indexed journals matching the current filters (quartile, etc.) turn up — both APIs require every keyword to co-occur in a work, so a query that's too long/specific can otherwise return nothing.
 3. Aggregates the matching works by publication venue and cross-references each one (by ISSN) against the [Scimago Journal Rank 2025](https://www.scimagojr.com) dataset (Scopus-based) to get quartile, SJR, H-index, publisher, country and subject categories.
 4. Filters and ranks the candidates by the criteria chosen in the UI (quartile, country/publisher); only `journal`-type sources are shown (conference proceedings and book series are excluded).
@@ -16,7 +16,7 @@ A web app that suggests Scopus-indexed journals two ways: by topical similarity 
 
 ### Browse the catalog directly
 
-No abstract or API calls needed for the search itself — it filters the already-loaded Scimago dataset (32,193 journals) in the browser by area (one of Scimago's ~27 broad areas), category (free text, substring-matched against the ~330 specific categories), country and a quartile *ceiling* ("Q1–Q2" means Q1 or Q2, not exactly Q2). Results are sorted by SJR, capped at the top 60, and still get the same homepage/open-access enrichment (step 6 above) and Scimago link as the abstract-search results.
+No abstract or API calls needed for the search itself — it filters the already-loaded Scimago dataset (32,193 journals) in the browser by area (one of Scimago's ~27 broad areas), category (free text, substring-matched against the ~330 specific categories), country and an exact quartile (Q3 shows only Q3 journals). Results are sorted by SJR, capped at the top 60, and still get the same homepage/open-access enrichment (step 6 above) and Scimago link as the abstract-search results.
 
 Everything runs **in the browser**, no backend, no accounts — same pattern as [Verificador Referencias](../Verificador%20Referencias).
 
@@ -51,6 +51,8 @@ python3 scripts/prep_scimago.py path/to/export.csv data/scimago_2025.json
 - `app.js` — keyword extraction, adaptive Crossref/OpenAlex search, the by-area/category/country/quartile catalog browser, Scimago cross-referencing, filters, rendering.
 - `data/scimago_2025.json` — preprocessed Scimago dataset (32,193 journals).
 - `scripts/prep_scimago.py` — dataset preprocessing/update script.
+- `tools/candidatos.html` — helper used to curate the validation sample (finds candidate articles for an area/category/quartile).
+- `benchmark/` — data and code of the validation study (see [benchmark/README.md](benchmark/README.md)); the build used for the first round is tagged `benchmark-v1`.
 
 ## Author
 
